@@ -1,16 +1,7 @@
 [client]
 showSidebarNavigation = false
+toolbarMode = "auto"
 
 [theme]
 primaryColor = "#4361ee"
 font = "sans serif"
-
-[theme.light]
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f8f9fa"
-textColor = "#1a1a2e"
-
-[theme.dark]
-backgroundColor = "#0e1117"
-secondaryBackgroundColor = "#1e222b"
-textColor = "#fafafa"
