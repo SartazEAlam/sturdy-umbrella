@@ -273,3 +273,94 @@ html, body, [class*="css"] {
     font-weight: 600;
     color: var(--text-primary);
 }
+
+/* ---------- Form & Input Controls ---------- */
+[data-testid="stForm"] {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 14px !important;
+    padding: 1.5rem !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+[data-testid="stWidgetLabel"],
+label[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] span,
+.stSlider label,
+.stTextInput label,
+.stSelectbox label {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+}
+
+div[data-baseweb="base-input"],
+div[data-baseweb="input"],
+.stTextInput > div,
+.stTextInput > div > div {
+    background-color: var(--about-card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 8px !important;
+}
+
+div[data-baseweb="base-input"] input,
+div[data-baseweb="input"] input,
+.stTextInput input,
+[data-testid="stTextInput"] input {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    font-size: 0.95rem !important;
+}
+
+.stTextInput input::placeholder,
+[data-testid="stTextInput"] input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+div[data-baseweb="input"]:focus-within,
+div[data-baseweb="base-input"]:focus-within {
+    border-color: #4361ee !important;
+    box-shadow: 0 0 0 1px #4361ee !important;
+}
+
+/* Slider values */
+div[data-testid="stThumbValue"],
+div[data-baseweb="slider"] div {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stTooltipIcon"] svg {
+    fill: var(--text-muted) !important;
+}
+
+/* Submit and Action Buttons */
+div[data-testid="stFormSubmitButton"] button,
+.stButton button {
+    background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.65rem 1.8rem !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    box-shadow: 0 4px 14px rgba(67, 97, 238, 0.4) !important;
+    transition: all 0.2s ease !important;
+}
+
+div[data-testid="stFormSubmitButton"] button:hover,
+.stButton button:hover {
+    background: linear-gradient(135deg, #4895ef 0%, #4361ee 100%) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 18px rgba(67, 97, 238, 0.55) !important;
+}
+
+div[data-testid="stFormSubmitButton"] button p,
+div[data-testid="stFormSubmitButton"] button span,
+.stButton button p,
+.stButton button span {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
