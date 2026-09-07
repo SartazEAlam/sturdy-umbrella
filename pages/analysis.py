@@ -11,6 +11,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
 from utils.data_processing import load_data, get_correlation_matrix
+from utils.theme import get_chart_template, get_chart_font_color, get_kpi_card_style
 
 
 # ------------------------------------------------------------------
@@ -23,12 +24,12 @@ CATEGORY_COLORS = {
 }
 CATEGORY_ORDER = ["High", "Medium", "Low"]
 
-def get_chart_template():
-    return "plotly_dark" if st.session_state.get("app_theme") == "🌙 Dark" else "plotly_white"
-
 
 def render():
     """Render the Performance Analysis page."""
+
+    chart_tmpl = get_chart_template()
+    chart_fc = get_chart_font_color()
 
     # --- Header ---
     st.markdown('<p class="main-header">🔬 Performance Analysis</p>', unsafe_allow_html=True)
@@ -69,25 +70,36 @@ def render():
         marker_color=[CATEGORY_COLORS[c] for c in cat_counts.index],
         text=cat_counts.values,
         textposition="outside",
-        textfont=dict(size=14, color="#fafafa" if st.session_state.get("app_theme") == "🌙 Dark" else "#1a1a2e"),
+        textfont=dict(size=14, color=chart_fc),
     ))
     fig_dist.update_layout(
-        template=get_chart_template(),
+        template=chart_tmpl,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         height=350,
         margin=dict(t=30, b=30, l=40, r=20),
         xaxis_title="Performance Category",
         yaxis_title="Number of Students",
+        font=dict(color=chart_fc),
     )
     st.plotly_chart(fig_dist)
 
-    # Show counts as metrics
+    # Show counts as high-contrast metric cards
     dist_cols = st.columns(3)
     for col, cat in zip(dist_cols, CATEGORY_ORDER):
         count = int(cat_counts.get(cat, 0))
         pct = round(count / len(df) * 100, 1) if len(df) > 0 else 0.0
-        col.metric(f"{cat} Performers", f"{count} ({pct}%)")
+        css_class, dot = get_kpi_card_style(cat)
+        with col:
+            st.markdown(
+                f"""
+                <div class="kpi-card {css_class}" style="padding: 1rem 0.8rem;">
+                    <div class="kpi-label">{dot} {cat} Performers</div>
+                    <div class="kpi-value" style="font-size: 1.5rem;">{count} <span style="font-size: 1rem; color: var(--text-secondary); font-weight: 500;">({pct}%)</span></div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
     st.divider()
 
@@ -107,7 +119,7 @@ def render():
             color_discrete_map=CATEGORY_COLORS,
             category_orders={"performance_category": CATEGORY_ORDER},
             labels={"attendance": "Attendance (%)", "performance_category": "Category"},
-            template=get_chart_template(),
+            template=chart_tmpl,
         )
         fig_att_box.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
@@ -115,8 +127,8 @@ def render():
             height=350,
             margin=dict(t=30, b=40, l=50, r=20),
             showlegend=False,
-            title="Attendance Distribution by Category",
-            title_font_size=14,
+            title=dict(text="Attendance Distribution by Category", font=dict(color=chart_fc, size=14)),
+            font=dict(color=chart_fc),
         )
         st.plotly_chart(fig_att_box)
 
@@ -129,7 +141,7 @@ def render():
             category_orders={"performance_category": CATEGORY_ORDER},
             nbins=20,
             labels={"attendance": "Attendance (%)", "performance_category": "Category"},
-            template=get_chart_template(),
+            template=chart_tmpl,
             barmode="overlay",
             opacity=0.7,
         )
@@ -138,8 +150,8 @@ def render():
             plot_bgcolor="rgba(0,0,0,0)",
             height=350,
             margin=dict(t=30, b=60, l=50, r=20),
-            title="Attendance Histogram",
-            title_font_size=14,
+            title=dict(text="Attendance Histogram", font=dict(color=chart_fc, size=14)),
+            font=dict(color=chart_fc),
             legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5, title_text=""),
         )
         st.plotly_chart(fig_att_hist)
@@ -162,7 +174,7 @@ def render():
             color_discrete_map=CATEGORY_COLORS,
             category_orders={"performance_category": CATEGORY_ORDER},
             labels={"study_hours": "Study Hours (per day)", "performance_category": "Category"},
-            template=get_chart_template(),
+            template=chart_tmpl,
         )
         fig_sh_box.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
@@ -170,8 +182,8 @@ def render():
             height=350,
             margin=dict(t=30, b=40, l=50, r=20),
             showlegend=False,
-            title="Study Hours Distribution by Category",
-            title_font_size=14,
+            title=dict(text="Study Hours Distribution by Category", font=dict(color=chart_fc, size=14)),
+            font=dict(color=chart_fc),
         )
         st.plotly_chart(fig_sh_box)
 
@@ -189,7 +201,7 @@ def render():
                     "performance_score": "Performance Score",
                     "performance_category": "Category",
                 },
-                template=get_chart_template(),
+                template=chart_tmpl,
                 opacity=0.7,
                 trendline="ols",
             )
@@ -207,7 +219,7 @@ def render():
                     "performance_score": "Performance Score",
                     "performance_category": "Category",
                 },
-                template=get_chart_template(),
+                template=chart_tmpl,
                 opacity=0.7,
             )
         fig_sh_scatter.update_layout(
@@ -215,8 +227,8 @@ def render():
             plot_bgcolor="rgba(0,0,0,0)",
             height=350,
             margin=dict(t=30, b=60, l=50, r=20),
-            title="Study Hours vs Performance (with trendline)",
-            title_font_size=14,
+            title=dict(text="Study Hours vs Performance (with trendline)", font=dict(color=chart_fc, size=14)),
+            font=dict(color=chart_fc),
             legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5, title_text=""),
         )
         st.plotly_chart(fig_sh_scatter)
@@ -239,7 +251,7 @@ def render():
             color_discrete_map=CATEGORY_COLORS,
             category_orders={"performance_category": CATEGORY_ORDER},
             labels={"internal_marks": "Internal Marks", "performance_category": "Category"},
-            template=get_chart_template(),
+            template=chart_tmpl,
         )
         fig_im_box.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
@@ -247,8 +259,8 @@ def render():
             height=350,
             margin=dict(t=30, b=40, l=50, r=20),
             showlegend=False,
-            title="Internal Marks Distribution by Category",
-            title_font_size=14,
+            title=dict(text="Internal Marks Distribution by Category", font=dict(color=chart_fc, size=14)),
+            font=dict(color=chart_fc),
         )
         st.plotly_chart(fig_im_box)
 
@@ -261,7 +273,7 @@ def render():
             color_discrete_map=CATEGORY_COLORS,
             category_orders={"performance_category": CATEGORY_ORDER},
             labels={"internal_marks": "Internal Marks", "performance_category": "Category"},
-            template=get_chart_template(),
+            template=chart_tmpl,
             box=True,
         )
         fig_im_violin.update_layout(
@@ -270,8 +282,8 @@ def render():
             height=350,
             margin=dict(t=30, b=40, l=50, r=20),
             showlegend=False,
-            title="Internal Marks Violin Plot",
-            title_font_size=14,
+            title=dict(text="Internal Marks Violin Plot", font=dict(color=chart_fc, size=14)),
+            font=dict(color=chart_fc),
         )
         st.plotly_chart(fig_im_violin)
 
@@ -301,7 +313,7 @@ def render():
         color_continuous_scale="RdBu_r",
         zmin=-1,
         zmax=1,
-        template=get_chart_template(),
+        template=chart_tmpl,
         labels=dict(color="Correlation"),
     )
     fig_heatmap.update_layout(
@@ -309,6 +321,7 @@ def render():
         plot_bgcolor="rgba(0,0,0,0)",
         height=500,
         margin=dict(t=30, b=50, l=60, r=20),
+        font=dict(color=chart_fc),
     )
     st.plotly_chart(fig_heatmap)
 
@@ -351,9 +364,10 @@ def render():
         marker_color=colors,
         text=[f"{v:.3f}" for v in perf_corr.values],
         textposition="outside",
+        textfont=dict(color=chart_fc),
     ))
     fig_factors.update_layout(
-        template=get_chart_template(),
+        template=chart_tmpl,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         height=300,
@@ -361,6 +375,7 @@ def render():
         xaxis_title="Correlation with Performance Score",
         xaxis=dict(range=[-1, 1]),
         yaxis=dict(autorange="reversed"),
+        font=dict(color=chart_fc),
     )
     st.plotly_chart(fig_factors)
 
