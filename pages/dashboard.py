@@ -9,6 +9,7 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 from utils.data_processing import load_data, get_summary_stats
+from utils.theme import get_chart_template, get_chart_font_color
 
 
 # ------------------------------------------------------------------
@@ -20,12 +21,12 @@ CATEGORY_COLORS = {
     "Low": "#ef476f",
 }
 
-def get_chart_template():
-    return "plotly_dark" if st.session_state.get("app_theme") == "🌙 Dark" else "plotly_white"
-
 
 def render():
     """Render the Dashboard page."""
+
+    chart_tmpl = get_chart_template()
+    chart_fc = get_chart_font_color()
 
     # --- Header ---
     st.markdown('<p class="main-header">📊 Student Performance Prediction & Analysis</p>', unsafe_allow_html=True)
@@ -89,16 +90,17 @@ def render():
             sort=False,
             marker=dict(colors=[CATEGORY_COLORS[cat] for cat in category_counts.index]),
             textinfo="label+percent",
-            textfont=dict(size=13),
+            textfont=dict(size=13, color=chart_fc),
             hovertemplate="<b>%{label}</b><br>Count: %{value}<br>Percentage: %{percent}<extra></extra>",
         )])
         fig_donut.update_layout(
-            template=get_chart_template(),
+            template=chart_tmpl,
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             height=380,
             margin=dict(t=20, b=40, l=20, r=20),
             showlegend=True,
+            font=dict(color=chart_fc),
             legend=dict(orientation="h", yanchor="top", y=-0.05, xanchor="center", x=0.5),
         )
         st.plotly_chart(fig_donut)
@@ -119,7 +121,7 @@ def render():
                 "performance_score": "Performance Score",
                 "performance_category": "Category",
             },
-            template=get_chart_template(),
+            template=chart_tmpl,
             opacity=0.7,
         )
         fig_scatter1.update_layout(
@@ -127,6 +129,7 @@ def render():
             plot_bgcolor="rgba(0,0,0,0)",
             height=380,
             margin=dict(t=30, b=60, l=60, r=20),
+            font=dict(color=chart_fc),
             legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5, title_text=""),
         )
         fig_scatter1.update_traces(marker=dict(size=8))
@@ -153,7 +156,7 @@ def render():
                 "performance_score": "Performance Score",
                 "performance_category": "Category",
             },
-            template=get_chart_template(),
+            template=chart_tmpl,
             opacity=0.7,
         )
         fig_scatter2.update_layout(
@@ -161,6 +164,7 @@ def render():
             plot_bgcolor="rgba(0,0,0,0)",
             height=380,
             margin=dict(t=30, b=60, l=60, r=20),
+            font=dict(color=chart_fc),
             legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5, title_text=""),
         )
         fig_scatter2.update_traces(marker=dict(size=8))
@@ -196,11 +200,12 @@ def render():
 
         fig_bar.update_layout(
             barmode="group",
-            template=get_chart_template(),
+            template=chart_tmpl,
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             height=380,
             margin=dict(t=30, b=60, l=60, r=20),
+            font=dict(color=chart_fc),
             legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5),
             yaxis_title="Average Value",
         )
