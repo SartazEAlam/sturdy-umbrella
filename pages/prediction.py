@@ -14,13 +14,12 @@ from utils.prediction import predict_performance
 # Category styling
 # ------------------------------------------------------------------
 CATEGORY_STYLES = {
-    "High": {"color": "#06d6a0", "emoji": "🟢", "bg": "#f0fdf4"},
-    "Medium": {"color": "#ffd166", "emoji": "🟡", "bg": "#fffbeb"},
-    "Low": {"color": "#ef476f", "emoji": "🔴", "bg": "#fef2f2"},
+    "High": {"color": "#06d6a0", "emoji": "🟢", "bg": "linear-gradient(135deg, #0a2618 0%, #151821 100%)"},
+    "Medium": {"color": "#ffd166", "emoji": "🟡", "bg": "linear-gradient(135deg, #2b1f06 0%, #151821 100%)"},
+    "Low": {"color": "#ef476f", "emoji": "🔴", "bg": "linear-gradient(135deg, #2c0e14 0%, #151821 100%)"},
 }
 
-def get_chart_template():
-    return "plotly_dark" if st.session_state.get("app_theme") == "🌙 Dark" else "plotly_white"
+from utils.theme import get_chart_template, get_chart_font_color
 
 
 def render():
@@ -157,7 +156,16 @@ def render():
         ]
 
         for col, (label, val) in zip(metric_cols, metric_items):
-            col.metric(label, val)
+            with col:
+                st.markdown(
+                    f"""
+                    <div class="kpi-card" style="padding: 0.9rem 0.6rem;">
+                        <div class="kpi-label" style="font-size: 0.76rem;">{label}</div>
+                        <div class="kpi-value" style="font-size: 1.4rem;">{val}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
         # ---- Interpretation ----
         st.markdown('<p class="section-header">💡 Performance Summary</p>', unsafe_allow_html=True)
@@ -207,12 +215,13 @@ def render():
                 plot_bgcolor="rgba(0,0,0,0)",
                 height=400,
                 margin=dict(t=40, b=40, l=60, r=60),
+                font=dict(color=get_chart_font_color()),
             )
             st.plotly_chart(fig_radar)
 
         with viz_col2:
             # Weighted contribution bar chart
-            st.markdown("**Weighted Contributions**")
+            st.markdown('<p class="section-header" style="margin-top:0; font-size:1.05rem; border-bottom:none;">Weighted Contributions</p>', unsafe_allow_html=True)
 
             contributions = details["weighted_contributions"]
             fig_contrib = go.Figure()
@@ -225,6 +234,7 @@ def render():
                 ],
                 text=[f"{v:.1f}" for v in contributions.values()],
                 textposition="outside",
+                textfont=dict(color=get_chart_font_color()),
             ))
             fig_contrib.update_layout(
                 template=get_chart_template(),
@@ -235,6 +245,7 @@ def render():
                 xaxis_title="Contribution to Score",
                 xaxis=dict(range=[0, 30]),
                 yaxis=dict(autorange="reversed"),
+                font=dict(color=get_chart_font_color()),
             )
             st.plotly_chart(fig_contrib)
 
