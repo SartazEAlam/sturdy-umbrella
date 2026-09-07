@@ -158,6 +158,61 @@ if st.session_state.get("app_theme", "🌙 Dark") == "🌙 Dark":
         [data-testid="stMetricLabel"] {
             color: #cbd5e1 !important;
         }
+        [data-testid="stForm"] {
+            background: linear-gradient(135deg, #161a23 0%, #12151c 100%) !important;
+            border: 1px solid #2d323f !important;
+        }
+        [data-testid="stWidgetLabel"],
+        label[data-testid="stWidgetLabel"],
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stWidgetLabel"] span,
+        .stSlider label,
+        .stTextInput label,
+        .stSelectbox label {
+            color: #f1f3f9 !important;
+            font-weight: 600 !important;
+            font-size: 0.92rem !important;
+        }
+        div[data-baseweb="base-input"],
+        div[data-baseweb="input"],
+        .stTextInput > div,
+        .stTextInput > div > div {
+            background-color: #1a1e27 !important;
+            border: 1px solid #2d323f !important;
+            border-radius: 8px !important;
+        }
+        div[data-baseweb="base-input"] input,
+        div[data-baseweb="input"] input,
+        .stTextInput input,
+        [data-testid="stTextInput"] input {
+            color: #f1f3f9 !important;
+            background-color: transparent !important;
+        }
+        .stTextInput input::placeholder {
+            color: #64748b !important;
+        }
+        div[data-testid="stThumbValue"],
+        div[data-baseweb="slider"] div {
+            color: #f1f3f9 !important;
+            font-weight: 600 !important;
+        }
+        [data-testid="stTooltipIcon"] svg {
+            fill: #94a3b8 !important;
+        }
+        div[data-testid="stFormSubmitButton"] button,
+        .stButton button {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            box-shadow: 0 4px 14px rgba(67, 97, 238, 0.4) !important;
+        }
+        div[data-testid="stFormSubmitButton"] button p,
+        div[data-testid="stFormSubmitButton"] button span,
+        .stButton button p,
+        .stButton button span {
+            color: #ffffff !important;
+            font-weight: 600 !important;
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -228,6 +283,61 @@ else:
         }
         [data-testid="stMetricLabel"] {
             color: #475569 !important;
+        }
+        [data-testid="stForm"] {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+        [data-testid="stWidgetLabel"],
+        label[data-testid="stWidgetLabel"],
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stWidgetLabel"] span,
+        .stSlider label,
+        .stTextInput label,
+        .stSelectbox label {
+            color: #0f172a !important;
+            font-weight: 600 !important;
+            font-size: 0.92rem !important;
+        }
+        div[data-baseweb="base-input"],
+        div[data-baseweb="input"],
+        .stTextInput > div,
+        .stTextInput > div > div {
+            background-color: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
+        }
+        div[data-baseweb="base-input"] input,
+        div[data-baseweb="input"] input,
+        .stTextInput input,
+        [data-testid="stTextInput"] input {
+            color: #0f172a !important;
+            background-color: transparent !important;
+        }
+        .stTextInput input::placeholder {
+            color: #94a3b8 !important;
+        }
+        div[data-testid="stThumbValue"],
+        div[data-baseweb="slider"] div {
+            color: #0f172a !important;
+            font-weight: 600 !important;
+        }
+        [data-testid="stTooltipIcon"] svg {
+            fill: #64748b !important;
+        }
+        div[data-testid="stFormSubmitButton"] button,
+        .stButton button {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            box-shadow: 0 4px 14px rgba(67, 97, 238, 0.35) !important;
+        }
+        div[data-testid="stFormSubmitButton"] button p,
+        div[data-testid="stFormSubmitButton"] button span,
+        .stButton button p,
+        .stButton button span {
+            color: #ffffff !important;
+            font-weight: 600 !important;
         }
         </style>
         """,
