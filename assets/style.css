@@ -1,39 +1,17 @@
 /* ============================================================
    Student Performance Prediction & Analysis System
-   Custom CSS Styles with Light & Dark Theme Support
+   Custom CSS Styles with Dynamic Theme Support
    ============================================================ */
 
 /* ---------- Google Font Import ---------- */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-/* ---------- Theme Color Variables (Light Theme Default) ---------- */
-:root {
-    --text-primary: #1a1a2e;
-    --text-secondary: #4a5568;
-    --text-muted: #64748b;
-    --card-bg: #ffffff;
-    --card-border: #e2e8f0;
-    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    --card-hover-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    --card-high-bg: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
-    --card-medium-bg: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
-    --card-low-bg: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
-    --info-bg: #eef2ff;
-    --info-text: #1e293b;
-    --banner-bg: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-    --banner-border: #f59e0b;
-    --banner-text: #92400e;
-    --border-color: #e2e8f0;
-    --about-card-bg: #ffffff;
-    --chart-container-bg: #ffffff;
-}
 
 /* ---------- Global Overrides ---------- */
 html, body, [class*="css"] {
     font-family: 'Inter', sans-serif;
 }
 
-/* ---------- Hide Streamlit Deploy Button / Option ---------- */
+/* ---------- Hide Only Deploy Button (Keep 3-dots Menu & Features) ---------- */
 .stAppDeployButton,
 [data-testid="stAppDeployButton"],
 .stDeployButton,
@@ -107,6 +85,27 @@ html, body, [class*="css"] {
 .kpi-purple { border-left: 4px solid #7209b7; }
 .kpi-teal { border-left: 4px solid #06d6a0; }
 
+/* ---------- Streamlit Metric Component Overrides ---------- */
+[data-testid="stMetric"] {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 12px !important;
+    padding: 1rem 1.2rem !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    font-size: 1.65rem !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary) !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+}
+
 /* ---------- Section Headers ---------- */
 .section-header {
     font-size: 1.3rem;
@@ -160,12 +159,12 @@ html, body, [class*="css"] {
 }
 
 .result-value.high { color: #06d6a0; }
-.result-value.medium { color: #d97706; }
+.result-value.medium { color: #ffd166; }
 .result-value.low { color: #ef476f; }
 
 .result-score {
     font-size: 1.1rem;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     font-weight: 500;
 }
 
@@ -206,7 +205,7 @@ html, body, [class*="css"] {
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.6px;
-    color: var(--text-secondary);
+    color: var(--text-muted);
 }
 
 .sidebar-footer-sub {
@@ -227,7 +226,7 @@ html, body, [class*="css"] {
 }
 
 .about-card h3 {
-    color: #4361ee;
+    color: #4895ef;
     font-size: 1.1rem;
     font-weight: 600;
     margin-bottom: 0.8rem;
