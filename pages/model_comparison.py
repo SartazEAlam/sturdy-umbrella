@@ -10,6 +10,7 @@ Real model training and evaluation will replace this in a later phase.
 import streamlit as st
 import plotly.graph_objects as go
 import pandas as pd
+from utils.theme import get_chart_template, get_chart_font_color
 
 
 # ------------------------------------------------------------------
@@ -33,12 +34,12 @@ MODEL_COLORS = {
     "Random Forest": "#06d6a0",
 }
 
-def get_chart_template():
-    return "plotly_dark" if st.session_state.get("app_theme") == "🌙 Dark" else "plotly_white"
-
 
 def render():
     """Render the Model Comparison page."""
+
+    chart_tmpl = get_chart_template()
+    chart_fc = get_chart_font_color()
 
     # --- Header ---
     st.markdown('<p class="main-header">🤖 Machine Learning Model Comparison</p>', unsafe_allow_html=True)
@@ -148,17 +149,18 @@ def render():
             marker_color=MODEL_COLORS[model_name],
             text=[f"{row[m]:.1%}" for m in metrics],
             textposition="outside",
-            textfont=dict(size=11),
+            textfont=dict(size=11, color=chart_fc),
         ))
 
     fig_compare.update_layout(
         barmode="group",
-        template=get_chart_template(),
+        template=chart_tmpl,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         height=450,
         margin=dict(t=30, b=60, l=60, r=20),
         yaxis=dict(range=[0, 1], title="Score", tickformat=".0%"),
+        font=dict(color=chart_fc),
         legend=dict(orientation="h", yanchor="top", y=-0.18, xanchor="center", x=0.5, title_text=""),
     )
     st.plotly_chart(fig_compare)
@@ -185,11 +187,12 @@ def render():
 
     fig_radar.update_layout(
         polar=dict(radialaxis=dict(visible=True, range=[0.5, 1.0], tickformat=".0%")),
-        template=get_chart_template(),
+        template=chart_tmpl,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         height=450,
         margin=dict(t=30, b=50, l=60, r=60),
+        font=dict(color=chart_fc),
         legend=dict(orientation="h", yanchor="top", y=-0.15, xanchor="center", x=0.5, title_text=""),
     )
     st.plotly_chart(fig_radar)
