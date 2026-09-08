@@ -44,17 +44,43 @@ def render():
     )
 
     # ================================================================
+    # DEMO PRESET LOADER (Quick-test for presentations & reviews)
+    # ================================================================
+    demo_profiles = {
+        "Custom Input (Manual)": {
+            "sid": "", "att": 75, "im": 65, "am": 70, "pm": 60, "sh": 3.5
+        },
+        "🟢 High Performer Sample (STU001: 92% Att, 85 Marks, 5.0h Study)": {
+            "sid": "STU001", "att": 92, "im": 85, "am": 88, "pm": 84, "sh": 5.0
+        },
+        "🟡 Medium Performer Sample (STU023: 72% Att, 64 Marks, 3.5h Study)": {
+            "sid": "STU023", "att": 72, "im": 64, "am": 68, "pm": 62, "sh": 3.5
+        },
+        "🔴 Low Performer / At-Risk Sample (STU045: 42% Att, 38 Marks, 1.5h Study)": {
+            "sid": "STU045", "att": 42, "im": 38, "am": 45, "pm": 40, "sh": 1.5
+        },
+    }
+
+    selected_profile_name = st.selectbox(
+        "💡 Quick Demo Profile (Select to pre-fill sliders or customize manually)",
+        options=list(demo_profiles.keys()),
+        index=0,
+        help="Select a benchmark student profile to instantly populate realistic academic records for demonstration.",
+    )
+    profile_data = demo_profiles[selected_profile_name]
+
+    # ================================================================
     # INPUT FORM
     # ================================================================
-    st.markdown('<p class="section-header">📝 Student Information</p>', unsafe_allow_html=True)
+    st.markdown('<p class="section-header">📝 Academic Information</p>', unsafe_allow_html=True)
 
     with st.form("prediction_form"):
-        # Row 1: Student ID
+        # Row 1: Student ID (Optional report reference)
         student_id = st.text_input(
-            "Student ID",
-            value="",
-            placeholder="e.g., STU001",
-            help="Enter a unique student identifier.",
+            "Student Identifier / Name (Optional)",
+            value=profile_data["sid"],
+            placeholder="e.g., STU001 or Jane Doe",
+            help="Optional identifier to label the student performance report.",
         )
 
         # Row 2: Attendance and Internal Marks
@@ -64,7 +90,7 @@ def render():
                 "Attendance (%)",
                 min_value=0,
                 max_value=100,
-                value=75,
+                value=int(profile_data["att"]),
                 step=1,
                 help="Student's attendance percentage (0–100).",
             )
@@ -73,7 +99,7 @@ def render():
                 "Internal Examination Marks",
                 min_value=0,
                 max_value=100,
-                value=65,
+                value=int(profile_data["im"]),
                 step=1,
                 help="Internal exam marks (0–100).",
             )
@@ -85,7 +111,7 @@ def render():
                 "Assignment Marks",
                 min_value=0,
                 max_value=100,
-                value=70,
+                value=int(profile_data["am"]),
                 step=1,
                 help="Assignment marks (0–100).",
             )
@@ -94,19 +120,19 @@ def render():
                 "Previous Examination Marks",
                 min_value=0,
                 max_value=100,
-                value=60,
+                value=int(profile_data["pm"]),
                 step=1,
                 help="Previous exam marks (0–100).",
             )
 
-        # Row 4: Study Hours
+        # Row 4: Study Hours (Realistic 0 to 8 hours/day scale)
         study_hours = st.slider(
             "Study Hours per Day",
             min_value=0.0,
-            max_value=12.0,
-            value=3.5,
+            max_value=8.0,
+            value=float(profile_data["sh"]),
             step=0.5,
-            help="Average daily study hours (0–12).",
+            help="Average daily study hours outside class (Target: 4–6 hrs/day).",
         )
 
         # Submit button
@@ -135,40 +161,16 @@ def render():
         st.markdown(
             f"""
             <div class="result-card {category.lower()}">
-                <div class="result-label">Predicted Performance</div>
+                <div class="result-label">Predicted Performance Category</div>
                 <div class="result-value {category.lower()}">{style['emoji']} {category.upper()}</div>
-                <div class="result-score">{sid_badge}Overall Score: <b>{score} / 100</b></div>
+                <div class="result-score">{sid_badge}Composite Performance Score: <b>{score} / 100</b></div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        # ---- Score Breakdown ----
-        st.markdown('<p class="section-header">📊 Score Breakdown</p>', unsafe_allow_html=True)
-
-        metric_cols = st.columns(5)
-        metric_items = [
-            ("Attendance", f"{details['attendance']}%"),
-            ("Internal Marks", str(details["internal_marks"])),
-            ("Assignment Marks", str(details["assignment_marks"])),
-            ("Previous Marks", str(details["previous_marks"])),
-            ("Study Hours", f"{details['study_hours']} hrs"),
-        ]
-
-        for col, (label, val) in zip(metric_cols, metric_items):
-            with col:
-                st.markdown(
-                    f"""
-                    <div class="kpi-card" style="padding: 0.9rem 0.6rem;">
-                        <div class="kpi-label" style="font-size: 0.76rem;">{label}</div>
-                        <div class="kpi-value" style="font-size: 1.4rem;">{val}</div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-
         # ---- Interpretation ----
-        st.markdown('<p class="section-header">💡 Performance Summary</p>', unsafe_allow_html=True)
+        st.markdown('<p class="section-header">💡 Performance Summary & Recommendations</p>', unsafe_allow_html=True)
         st.markdown(
             f'<div class="info-box">{details["interpretation"]}</div>',
             unsafe_allow_html=True,
@@ -183,7 +185,7 @@ def render():
 
         with viz_col1:
             # Radar chart of academic factors
-            categories_list = ["Attendance", "Internal Marks", "Assignment Marks", "Previous Marks", "Study Hours (scaled)"]
+            categories_list = ["Attendance", "Internal Marks", "Assignment Marks", "Previous Marks", "Study Hours (% of 6h goal)"]
             values = [
                 attendance,
                 internal_marks,
