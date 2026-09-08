@@ -70,7 +70,7 @@ def predict_performance(attendance, internal_marks, assignment_marks,
     internal_marks = _clean(internal_marks, 0.0, 100.0, default=65.0)
     assignment_marks = _clean(assignment_marks, 0.0, 100.0, default=70.0)
     previous_marks = _clean(previous_marks, 0.0, 100.0, default=60.0)
-    study_hours = _clean(study_hours, 0.0, 12.0, default=3.5)
+    study_hours = _clean(study_hours, 0.0, 10.0, default=3.5)
 
     # ------------------------------------------------------------------
     # Step 2: Calculate weighted composite score
@@ -80,7 +80,7 @@ def predict_performance(attendance, internal_marks, assignment_marks,
     #   Internal Marks:    25%
     #   Assignment Marks:  20%
     #   Previous Marks:    20%
-    #   Study Hours:       10%  (normalized to 0–100 scale)
+    #   Study Hours:       10%  (benchmarked: 6.0 hrs/day = 100%)
     # ------------------------------------------------------------------
     weights = {
         "attendance": 0.25,
@@ -90,7 +90,8 @@ def predict_performance(attendance, internal_marks, assignment_marks,
         "study_hours": 0.10,
     }
 
-    study_hours_normalized = (study_hours / 12) * 100
+    # Realistic benchmark: 6 hours/day of focused study represents 100% capacity
+    study_hours_normalized = min(100.0, (study_hours / 6.0) * 100)
 
     score = (
         weights["attendance"] * attendance +
