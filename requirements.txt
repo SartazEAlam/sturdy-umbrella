@@ -3,3 +3,6 @@ pandas
 numpy
 plotly
 statsmodels
+scikit-learn
+joblib
+openpyxl

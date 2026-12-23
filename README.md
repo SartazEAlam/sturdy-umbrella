@@ -1,150 +1,110 @@
 # Student Performance Prediction & Analysis System
 
-A Streamlit-based web application for analyzing student academic data and predicting performance categories using machine learning.
+A complete, machine-learning-powered **Streamlit** application built on the **BTech Student Performance Dataset** (`data/BTech_Student_Performance_Dataset.xlsx`).
+
+It analyzes student academic indicators (attendance, internal marks, assignment marks, previous marks, and daily study hours), compares trained scikit-learn classifiers and regressors using cross-validation and a stratified hold-out split, and delivers real-time single-student, what-if, and batch predictions with explainability and actionable recommendations.
 
 ---
 
-## 📋 Project Overview
+## ✨ Key Features
 
-This system collects student academic information (attendance, examination marks, assignment scores, study hours) and:
-
-1. **Visualizes** key academic indicators through interactive charts
-2. **Predicts** student performance categories (Low / Medium / High)
-3. **Analyzes** relationships between academic factors and outcomes
-4. **Compares** machine learning models for classification accuracy
-
-**Current Status:** Phase 1 — Functional UI/UX Prototype
+| Module | Capabilities |
+|--------|--------------|
+| **📊 Dashboard** | Live cohort filters (search by ID/name, tier multiselect, attendance & study-hour ranges), 5 KPI cards, performance donut, tier-wise marks & study-hours charts, performance-score histogram with tier thresholds (50 / 75), dynamically computed insights, Top Performers & At-Risk tabs, full 145-student sortable table, and CSV / formatted XLSX exports |
+| **🎯 Student Prediction** | Real ML predictions powered by trained scikit-learn pipelines across 4 tabs: **Single Prediction** (model selector, load any real student STU001–STU145 or tier median presets, persistent results across downloads, HTML-safe rendering, class probabilities, radar vs cohort average, verified **Path to Next Tier** study plan, recommendations, TXT/CSV/XLSX exports), **What-If Simulator** (live reactive sliders, gauge & study plan), **Compare Students** (side-by-side radar, bar & delta table vs another student or tier/cohort average), and **Batch Prediction** (CSV template, CSV/XLSX upload, validation, risk flags, and CSV/XLSX exports) |
+| **🔬 Performance Analysis** | 5 organized tabs: **Overview & Stats** (distribution, score histogram, descriptive statistics, data quality & workbook `Dataset Notes`), **All Academic Factors** (box & histogram/violin charts for all 5 predictors), **Relationships & Scatter** (interactive X/Y explorer with OLS trendlines), **Correlations & Importance** (Pearson heatmap + ranked correlations), and **Tier Comparison & Outliers** (mean/median comparison, 1.5×IQR outlier table, interactive early-warning threshold simulator) |
+| **🤖 Model Comparison** | Real evaluation metrics loaded from `models/metrics.json` (no mock data): **Logistic Regression**, **Decision Tree**, **Random Forest**, and **SVM (RBF)** with stratified 80/20 test evaluation + 5-fold Stratified CV, **Noise Sensitivity Stress Test** ($\sigma = 0..10$ pts Gaussian exam variance), confusion matrices, per-class precision/recall/F1, feature importances / LR coefficients, **interpretable Decision Tree rules**, companion **Ridge & Random Forest Regressors** ($R^2$, MAE, RMSE, learned weight comparison vs workbook formula), CSV/XLSX export, and one-click **Retrain Models** button |
+| **ℹ️ About Project** | Live dataset summary, workbook `Dataset Notes`, scoring formula & thresholds, active best model summary, privacy & ethical-use guidance, tech stack, and workflow |
+| **Global Controls** | Dark / Light theme toggle and **Anonymize Student Names** privacy toggle (replacing names with `Student (STUxxx)` across tables, charts, lookups, and exports) |
 
 ---
 
-## ✨ Features
+## 📁 Dataset Overview
 
-| Feature | Status |
-|---------|--------|
-| Interactive Dashboard with KPI cards and charts | ✅ Complete |
-| Student Performance Prediction (rule-based) | ✅ Prototype |
-| Exploratory Data Analysis | ✅ Complete |
-| Model Comparison Interface | ✅ Prototype (mock data) |
-| About Project Page | ✅ Complete |
-| ML Model Training & Evaluation | 🔜 Phase 2 |
+Source file: `data/BTech_Student_Performance_Dataset.xlsx`
+
+- **Sheets:** `Student Dataset` (145 records, `STU001`–`STU145`, 9 columns) and `Dataset Notes`
+- **Columns:** `Student ID`, `Student Name`, `Attendance (%)`, `Internal Marks`, `Assignment Marks`, `Previous Marks`, `Study Hours`, `Performance Score`, `Performance`
+- **Class Balance:** High **29** (20.0%) · Medium **87** (60.0%) · Low **29** (20.0%)
+- **Documented Score Formula (`Dataset Notes`):**
+  `0.10 × Attendance + 0.25 × Internal + 0.20 × Assignment + 0.25 × Previous + 0.20 × (Study Hours / 10 × 100)`
+- **Tier Thresholds:** Low `< 50` · Medium `50 to < 75` · High `≥ 75`
+- **Data Quality:** 0 missing values, 0 duplicate IDs, 0 duplicate names, 0 tier-threshold mismatches. Two names (`STU011`, `STU049`) contain visually identical Greek homoglyphs, which are normalized in memory during loading for clean display and searchability without modifying the source workbook.
+
+> **Important Notice (from `Dataset Notes`):** All academic values in `BTech_Student_Performance_Dataset.xlsx` are **synthetically generated** for a B.Tech project/demo and do not represent actual verified student records. Because the synthetic target is linearly thresholded from the 5 predictors with clean margins between tiers, linear/margin classifiers achieve very high scores; real-world institutional data will exhibit lower accuracy due to unmeasured noise.
 
 ---
 
 ## 🛠️ Technology Stack
 
-- **Python** — Core programming language
-- **Streamlit** — Interactive web dashboard framework
-- **Pandas** — Data manipulation and analysis
-- **NumPy** — Numerical computing
-- **Plotly** — Interactive data visualizations
-- **Statsmodels** — Statistical modeling and trendline estimation
-- **Scikit-learn** — Machine learning (to be integrated in Phase 2)
+- **Python** 3.11+
+- **Streamlit** — Interactive multi-page web dashboard
+- **Scikit-learn** & **Joblib** — ML pipelines, cross-validation, calibration, and persistence
+- **Pandas** & **NumPy** — Data loading, validation, and numerical computing
+- **OpenPyXL** — Excel `.xlsx` engine (with a built-in pure-stdlib XML fallback so loading works even without `openpyxl`)
+- **Plotly** & **Statsmodels** — Interactive charts and OLS trendlines
 
 ---
 
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
 Student_Performance_Prediction_System/
 │
-├── app.py                          # Main Streamlit application entry point
+├── app.py                          # Main Streamlit app shell, sidebar & theming
+├── train_models.py                 # Standalone CLI to train & persist ML models
 ├── requirements.txt                # Python dependencies
-├── README.md                       # This file
-├── generate_data.py                # Script to generate sample data
+├── README.md                       # Project documentation
 │
 ├── data/
-│   └── sample_student_data.csv     # Sample dataset (200 student records)
+│   └── BTech_Student_Performance_Dataset.xlsx   # Source Excel dataset (2 sheets)
+│
+├── models/
+│   ├── trained_bundle.joblib       # Persisted sklearn classifiers & regressors
+│   └── metrics.json                # Evaluation metrics, CV folds & diagnostics
 │
 ├── pages/
 │   ├── __init__.py
-│   ├── dashboard.py                # Dashboard with KPIs and charts
-│   ├── prediction.py               # Student prediction form and results
-│   ├── analysis.py                 # Performance analysis and EDA
-│   ├── model_comparison.py         # ML model comparison (prototype)
-│   └── about.py                    # Project information
+│   ├── dashboard.py                # Cohort KPIs, charts, insights & explorer
+│   ├── prediction.py               # Single, What-If & Batch ML prediction
+│   ├── analysis.py                 # Multi-tab EDA, quality checks & outliers
+│   ├── model_comparison.py         # Real ML comparison & retraining UI
+│   └── about.py                    # Project overview, notes & ethics
 │
 ├── utils/
 │   ├── __init__.py
-│   ├── data_processing.py          # Data loading and processing utilities
-│   └── prediction.py               # Prediction logic (rule-based prototype)
+│   ├── data_processing.py          # Excel loader (openpyxl + stdlib fallback)
+│   ├── ml_pipeline.py              # Training, CV, artifact & fingerprint manager
+│   ├── prediction.py               # Single/batch inference & recommendations
+│   └── theme.py                    # Shared constants & Dark/Light chart styling
 │
 └── assets/
-    └── style.css                   # Custom CSS styling
+    └── style.css                   # Custom responsive CSS
 ```
 
 ---
 
-## ⚙️ Installation
+## ⚙️ Installation & Usage
 
-### Prerequisites
-
-- Python 3.8 or higher
-- pip (Python package manager)
-
-### Steps
-
-1. **Clone or download** this project:
-   ```bash
-   cd Student_Performance_Prediction_System
-   ```
-
-2. **Install dependencies:**
+1. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **(Optional) Regenerate sample data:**
+2. **(Optional) Train or retrain the ML models via CLI:**
    ```bash
-   python generate_data.py
+   python train_models.py
    ```
+   *(The Streamlit app also auto-trains and caches models automatically if `models/` is missing or if the Excel workbook changes.)*
 
----
-
-## 🚀 How to Run
-
-Start the Streamlit application:
-
-```bash
-streamlit run app.py
-```
-
-The application will open in your default web browser at `http://localhost:8501`.
-
----
-
-## ⚠️ Current Prototype Limitations
-
-This is **Phase 1 — Prototype**. The following components use mock/sample data:
-
-| Component | Current State | Phase 2 Upgrade |
-|-----------|--------------|-----------------|
-| Dataset | 200 sample records (generated) | Real student dataset |
-| Prediction | Rule-based weighted formula | Trained ML model |
-| Model Comparison | Sample placeholder metrics | Actual evaluation results |
-| Analysis | Based on sample data | Based on real data with statistical validation |
-
-**Important:** The mock evaluation metrics on the Model Comparison page are sample values for UI demonstration only. They do not represent actual model performance.
-
----
-
-## 🔮 Future ML Implementation (Phase 2)
-
-The following will be implemented in the next development phase:
-
-1. **Data Collection** — Gather real student academic data
-2. **Data Preprocessing** — Handle missing values, outliers, encoding
-3. **Exploratory Data Analysis** — Statistical analysis on real data
-4. **Train/Test Split** — Stratified splitting for balanced evaluation
-5. **Model Training:**
-   - Logistic Regression
-   - Decision Tree
-   - Random Forest
-6. **Model Evaluation** — Accuracy, Precision, Recall, F1-Score
-7. **Best Model Selection** — Based on evaluation metrics
-8. **Integration** — Replace rule-based prediction with trained model
+3. **Run the Streamlit application:**
+   ```bash
+   streamlit run app.py
+   ```
+   The dashboard opens at `http://localhost:8501`.
 
 ---
 
 ## 📄 License
 
-This project is developed as an academic capstone project for B.Tech CSE.
+Developed as an academic capstone project for B.Tech Computer Science & Engineering.

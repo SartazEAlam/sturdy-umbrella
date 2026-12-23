@@ -1,17 +1,33 @@
-/* ============================================================
+/* =====================================================================
    Student Performance Prediction & Analysis System
-   Custom CSS Styles with Dynamic Theme Support
-   ============================================================ */
+   Modern Glassmorphic Design System — Dark ("Obsidian") & Light ("Porcelain")
+   ===================================================================== */
 
-/* ---------- Google Font Import ---------- */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-/* ---------- Global Overrides ---------- */
-html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
+/* ---------- Animations ---------- */
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Hide Only Deploy Button (Keep 3-dots Menu & Features) ---------- */
+@keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+    50%      { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
+
+/* ---------- Base Typography & Layout ---------- */
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.block-container {
+    padding-top: 1.75rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 1380px !important;
+}
+
+/* Hide Deploy Button only */
 .stAppDeployButton,
 [data-testid="stAppDeployButton"],
 .stDeployButton,
@@ -19,268 +35,676 @@ html, body, [class*="css"] {
     display: none !important;
 }
 
-/* ---------- Main Header ---------- */
-.main-header {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 0.2rem;
-    letter-spacing: -0.5px;
+/* Custom sleek scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
 }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
 
-.main-subtitle {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    margin-bottom: 2rem;
-    font-weight: 400;
-}
-
-/* ---------- KPI Metric Cards ---------- */
-.kpi-card {
-    background: var(--card-bg);
+/* ---------- Page Hero Banner ---------- */
+.hero-banner {
+    background: var(--hero-bg);
     border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 1.4rem 1.2rem;
-    text-align: center;
+    border-radius: 20px;
+    padding: 1.55rem 1.85rem;
+    margin-bottom: 1.4rem;
     box-shadow: var(--card-shadow);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    height: 100%;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-wrap: wrap;
     align-items: center;
-    box-sizing: border-box;
+    justify-content: space-between;
+    gap: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    animation: fadeSlideUp 0.38s ease-out;
 }
 
-.kpi-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--card-hover-shadow);
+.hero-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 45%, #10b981 100%);
 }
 
-.kpi-card .kpi-value {
-    font-size: 1.9rem;
+.hero-left {
+    flex: 1 1 420px;
+    min-width: 240px;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--eyebrow-bg);
+    border: 1px solid var(--eyebrow-border);
+    color: var(--accent-text);
+    font-size: 0.7rem;
     font-weight: 700;
-    color: var(--text-primary);
-    margin: 0.3rem 0;
-    line-height: 1.2;
-}
-
-.kpi-card .kpi-label {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--text-secondary);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    margin-bottom: 0.65rem;
 }
 
-.kpi-card .kpi-icon {
-    font-size: 1.6rem;
+.eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: pulseDot 2.4s infinite;
+}
+
+.hero-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.95rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    line-height: 1.18;
     margin-bottom: 0.3rem;
 }
 
-/* ---------- KPI Color Variants ---------- */
-.kpi-blue { border-left: 4px solid #4361ee; }
-.kpi-green { border-left: 4px solid #2ec4b6; }
-.kpi-orange { border-left: 4px solid #ff6b35; }
-.kpi-purple { border-left: 4px solid #7209b7; }
-.kpi-teal { border-left: 4px solid #06d6a0; }
-
-/* ---------- Streamlit Metric Component Overrides ---------- */
-[data-testid="stMetric"] {
-    background: var(--card-bg) !important;
-    border: 1px solid var(--card-border) !important;
-    border-radius: 12px !important;
-    padding: 1rem 1.2rem !important;
-    box-shadow: var(--card-shadow) !important;
+.hero-subtitle {
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    max-width: 720px;
 }
 
-[data-testid="stMetricValue"] {
-    color: var(--text-primary) !important;
-    font-weight: 700 !important;
-    font-size: 1.65rem !important;
+.hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: stretch;
 }
 
-[data-testid="stMetricLabel"] {
-    color: var(--text-secondary) !important;
-    font-size: 0.88rem !important;
-    font-weight: 600 !important;
+.hero-chip {
+    background: var(--chip-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 0.55rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 108px;
+}
+
+.hero-chip-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.hero-chip-value {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.1rem;
+}
+
+/* Legacy header fallback (still styled sharply) */
+.main-header {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.03em;
+}
+
+.main-subtitle {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.3rem;
 }
 
 /* ---------- Section Headers ---------- */
 .section-header {
-    font-size: 1.3rem;
-    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 700;
     color: var(--text-primary);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--border-color);
+    margin-top: 1.45rem;
+    margin-bottom: 0.85rem;
+    padding: 0.1rem 0 0.48rem 0.78rem;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    letter-spacing: -0.015em;
 }
 
-/* ---------- Result Card ---------- */
-.result-card {
+.section-header::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.18rem;
+    bottom: 0.6rem;
+    width: 3.5px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+/* ---------- KPI & Glass Cards ---------- */
+.kpi-card {
+    --kpi-accent: #6366f1;
+    --kpi-tint: rgba(99, 102, 241, 0.14);
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 16px;
-    padding: 2rem;
-    text-align: center;
+    padding: 1.15rem 1.15rem 1.05rem 1.15rem;
     box-shadow: var(--card-shadow);
-    margin: 1.5rem 0;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    animation: fadeSlideUp 0.35s ease-out;
+}
+
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--kpi-accent);
+    opacity: 0.9;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--card-hover-shadow);
+    border-color: var(--kpi-accent);
+}
+
+.kpi-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+}
+
+.kpi-icon-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--kpi-tint);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.08rem;
+    flex-shrink: 0;
+}
+
+.kpi-card .kpi-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+}
+
+.kpi-card .kpi-value {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.78rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0.1rem 0 0.25rem 0;
+}
+
+.kpi-card .kpi-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+/* KPI Semantic Accent Variants */
+.kpi-blue   { --kpi-accent: #6366f1; --kpi-tint: rgba(99, 102, 241, 0.16); }
+.kpi-teal   { --kpi-accent: #14b8a6; --kpi-tint: rgba(20, 184, 166, 0.16); }
+.kpi-green  { --kpi-accent: #10b981; --kpi-tint: rgba(16, 185, 129, 0.16); }
+.kpi-amber,
+.kpi-orange { --kpi-accent: #f59e0b; --kpi-tint: rgba(245, 158, 11, 0.16); }
+.kpi-rose,
+.kpi-purple { --kpi-accent: #f43f5e; --kpi-tint: rgba(244, 63, 94, 0.16); }
+
+/* ---------- Streamlit Metric Cards ---------- */
+[data-testid="stMetric"] {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 14px !important;
+    padding: 0.95rem 1.1rem !important;
+    box-shadow: var(--card-shadow) !important;
+    backdrop-filter: blur(10px) !important;
+    transition: border-color 0.2s ease, transform 0.2s ease !important;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: var(--accent-primary) !important;
+    transform: translateY(-2px);
+}
+
+[data-testid="stMetricValue"] {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--text-primary) !important;
+    font-weight: 800 !important;
+    font-size: 1.48rem !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* ---------- Prediction Result Spotlight Card ---------- */
+.result-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 2rem 2rem 1.75rem 2rem;
+    text-align: center;
+    box-shadow: var(--card-hover-shadow);
+    margin: 1.15rem 0;
+    position: relative;
+    overflow: hidden;
+    animation: fadeSlideUp 0.35s ease-out;
 }
 
 .result-card.high {
-    border: 2px solid #06d6a0;
+    border: 1.5px solid rgba(16, 185, 129, 0.65);
     background: var(--card-high-bg);
+    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.14);
 }
 
 .result-card.medium {
-    border: 2px solid #ffd166;
+    border: 1.5px solid rgba(245, 158, 11, 0.65);
     background: var(--card-medium-bg);
+    box-shadow: 0 12px 32px rgba(245, 158, 11, 0.14);
 }
 
 .result-card.low {
-    border: 2px solid #ef476f;
+    border: 1.5px solid rgba(244, 63, 94, 0.65);
     background: var(--card-low-bg);
+    box-shadow: 0 12px 32px rgba(244, 63, 94, 0.16);
 }
 
 .result-label {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 0.5rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.4rem;
 }
 
 .result-value {
-    font-size: 2.8rem;
-    font-weight: 700;
-    margin: 0.5rem 0;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0.25rem 0 0.55rem 0;
+    line-height: 1.1;
 }
 
-.result-value.high { color: #06d6a0; }
-.result-value.medium { color: #ffd166; }
-.result-value.low { color: #ef476f; }
+.result-value.high   { color: #10b981; }
+.result-value.medium { color: #f59e0b; }
+.result-value.low    { color: #f43f5e; }
 
 .result-score {
-    font-size: 1.1rem;
+    font-size: 0.98rem;
     color: var(--text-secondary);
     font-weight: 500;
+    line-height: 1.65;
+    font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Info Box ---------- */
+/* ---------- Info / Success / Warning Banners ---------- */
 .info-box {
     background: var(--info-bg);
-    border-left: 4px solid #4361ee;
-    border-radius: 0 8px 8px 0;
-    padding: 1rem 1.2rem;
-    margin: 1rem 0;
-    font-size: 0.95rem;
+    border: 1px solid var(--info-border);
+    border-left: 4px solid #6366f1;
+    border-radius: 12px;
+    padding: 0.95rem 1.2rem;
+    margin: 0.85rem 0;
+    font-size: 0.91rem;
     color: var(--info-text);
     line-height: 1.6;
 }
 
-/* ---------- Disclaimer Banner ---------- */
-.prototype-banner {
+.success-banner {
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    border-radius: 12px;
+    padding: 0.82rem 1.15rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.89rem;
+    color: var(--success-text);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.note-banner {
     background: var(--banner-bg);
     border: 1px solid var(--banner-border);
-    border-radius: 10px;
-    padding: 0.8rem 1.2rem;
-    margin-bottom: 1.5rem;
-    font-size: 0.9rem;
+    border-radius: 12px;
+    padding: 0.82rem 1.15rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.87rem;
     color: var(--banner-text);
-    text-align: center;
     font-weight: 500;
+    line-height: 1.5;
 }
 
-/* ---------- Sidebar Styling ---------- */
-.sidebar-title {
-    font-size: 1.12rem;
-    font-weight: 700;
+.rec-item {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 3.5px solid #6366f1;
+    border-radius: 10px;
+    padding: 0.78rem 1.05rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.9rem;
     color: var(--text-primary);
-    margin-bottom: 0.3rem;
+    line-height: 1.5;
+    transition: transform 0.16s ease, border-color 0.16s ease;
 }
+
+.rec-item:hover {
+    transform: translateX(3px);
+    border-left-color: #10b981;
+}
+
+/* ---------- About Cards ---------- */
+.about-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1.35rem;
+    margin-bottom: 0.85rem;
+    box-shadow: var(--card-shadow);
+    height: 100%;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-primary);
+}
+
+.about-card h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--accent-text);
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 0 0 0.55rem 0;
+}
+
+/* ---------- Sidebar Brand & Pill Navigation ---------- */
+.sidebar-brand {
+    text-align: center;
+    padding: 0.65rem 0.5rem 0.75rem 0.5rem;
+    border-radius: 16px;
+    background: var(--eyebrow-bg);
+    border: 1px solid var(--eyebrow-border);
+    margin-bottom: 0.4rem;
+}
+
+.sidebar-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: #ffffff;
+    font-size: 1.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.sidebar-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 0.2rem;
+}
+
+.sidebar-section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0.25rem 0 0.35rem 0.25rem;
+}
+
+.sidebar-badge {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 0.72rem 0.88rem;
+    margin: 0.25rem 0;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    font-variant-numeric: tabular-nums;
+}
+
+.sidebar-badge b { color: var(--text-primary); }
 
 .sidebar-footer-title {
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     color: var(--text-muted);
 }
 
 .sidebar-footer-sub {
     font-size: 0.72rem;
     color: var(--text-muted);
-    margin-top: 0.3rem;
+    margin-top: 0.2rem;
     line-height: 1.4;
 }
 
-/* ---------- About Page Cards ---------- */
-.about-card {
-    background: var(--about-card-bg);
+/* Hide raw radio circles cleanly across Streamlit 1.62+ / BaseWeb DOM */
+[data-testid="stSidebar"] div[role="radiogroup"] label > input[type="radio"],
+[data-testid="stSidebar"] div[role="radiogroup"] label > div:not(:last-of-type),
+[data-testid="stSidebar"] div[role="radiogroup"] label [data-baseweb="radio"] {
+    display: none !important;
+}
+
+/* Vertical sidebar navigation styled as sleek rounded pills */
+[data-testid="stSidebar"] div[role="radiogroup"]:not([aria-orientation="horizontal"]) {
+    gap: 0.3rem;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"]:not([aria-orientation="horizontal"]) > label {
+    padding: 0.58rem 0.88rem !important;
+    border-radius: 11px !important;
+    border: 1px solid transparent !important;
+    transition: all 0.16s ease !important;
+    margin-bottom: 0.08rem !important;
+    width: 100% !important;
+    cursor: pointer !important;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"]:not([aria-orientation="horizontal"]) > label:hover {
+    background: var(--nav-hover-bg) !important;
+    border-color: var(--card-border) !important;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"]:not([aria-orientation="horizontal"]) > label:has(input:checked) {
+    background: var(--nav-active-bg) !important;
+    border-color: var(--nav-active-border) !important;
+    box-shadow: inset 3px 0 0 #6366f1 !important;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"]:not([aria-orientation="horizontal"]) > label:has(input:checked) p {
+    color: var(--accent-text) !important;
+    font-weight: 700 !important;
+}
+
+/* Horizontal segmented toggle (Theme selector — single row, no dots, no wrap) */
+[data-testid="stSidebar"] div[role="radiogroup"][aria-orientation="horizontal"] {
+    background: var(--chip-bg);
     border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    margin-bottom: 1rem;
-    box-shadow: var(--card-shadow);
+    border-radius: 11px;
+    padding: 0.22rem;
+    gap: 0.22rem;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
 }
 
-.about-card h3 {
-    color: #4895ef;
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 0.8rem;
+[data-testid="stSidebar"] div[role="radiogroup"][aria-orientation="horizontal"] > label {
+    flex: 1 1 50% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.42rem 0.4rem !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: all 0.16s ease !important;
 }
 
-/* ---------- Table Styling ---------- */
-.dataframe-container {
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: var(--card-shadow);
+[data-testid="stSidebar"] div[role="radiogroup"][aria-orientation="horizontal"] > label p {
+    white-space: nowrap !important;
+    font-size: 0.85rem !important;
+    margin: 0 !important;
 }
 
-/* ---------- Chart Container ---------- */
-.chart-container {
-    background: var(--chart-container-bg);
+[data-testid="stSidebar"] div[role="radiogroup"][aria-orientation="horizontal"] > label:has(input:checked) {
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%) !important;
+    box-shadow: 0 3px 10px rgba(99, 102, 241, 0.35) !important;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"][aria-orientation="horizontal"] > label:has(input:checked) p,
+[data-testid="stSidebar"] div[role="radiogroup"][aria-orientation="horizontal"] > label:has(input:checked) span {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Visible Toggle switch track & thumb in BOTH Light and Dark modes */
+[data-testid="stToggle"] label > div:first-of-type,
+[data-testid="stCheckbox"] label[data-baseweb="checkbox"] > div:first-of-type {
+    background-color: var(--toggle-track-off) !important;
+    border: 1px solid var(--toggle-track-border) !important;
+    transition: background-color 0.18s ease !important;
+}
+
+[data-testid="stToggle"] label:has(input:checked) > div:first-of-type,
+[data-testid="stCheckbox"] label[data-baseweb="checkbox"]:has(input:checked) > div:first-of-type {
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%) !important;
+    border-color: #6366f1 !important;
+}
+
+[data-testid="stToggle"] label > div:first-of-type > div {
+    background-color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25) !important;
+}
+
+/* ---------- Modern Pill Tabs ---------- */
+[data-baseweb="tab-list"] {
+    background: var(--chip-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 13px !important;
+    padding: 0.28rem !important;
+    gap: 0.25rem !important;
+    margin-bottom: 1.05rem !important;
+    border-bottom: 1px solid var(--card-border) !important;
+}
+
+[data-baseweb="tab-highlight"],
+[data-baseweb="tab-border"] {
+    display: none !important;
+}
+
+button[data-baseweb="tab"] {
+    border-radius: 9px !important;
+    padding: 0.5rem 0.95rem !important;
+    font-weight: 600 !important;
+    font-size: 0.87rem !important;
+    color: var(--text-secondary) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    transition: all 0.18s ease !important;
+    height: auto !important;
+}
+
+button[data-baseweb="tab"]:hover {
+    color: var(--text-primary) !important;
+    background: var(--nav-hover-bg) !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%) !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35) !important;
+}
+
+/* ---------- Chart & Table Framing ---------- */
+[data-testid="stPlotlyChart"] {
+    background: var(--card-bg);
     border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 1rem;
-    margin-bottom: 1rem;
+    border-radius: 16px;
+    padding: 0.55rem 0.65rem 0.25rem 0.65rem;
     box-shadow: var(--card-shadow);
+    margin-bottom: 0.75rem;
 }
 
-/* ---------- Metric Breakdown ---------- */
-.metric-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.metric-row:last-child {
-    border-bottom: none;
-}
-
-.metric-name {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    font-weight: 500;
-}
-
-.metric-val {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--card-border) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: var(--card-shadow) !important;
 }
 
 /* ---------- Form & Input Controls ---------- */
 [data-testid="stForm"] {
     background: var(--card-bg) !important;
     border: 1px solid var(--card-border) !important;
-    border-radius: 14px !important;
-    padding: 1.5rem !important;
+    border-radius: 18px !important;
+    padding: 1.5rem 1.6rem !important;
     box-shadow: var(--card-shadow) !important;
+    backdrop-filter: blur(12px) !important;
 }
 
 [data-testid="stWidgetLabel"],
@@ -289,19 +713,29 @@ label[data-testid="stWidgetLabel"],
 [data-testid="stWidgetLabel"] span,
 .stSlider label,
 .stTextInput label,
-.stSelectbox label {
+.stSelectbox label,
+.stMultiSelect label,
+.stCheckbox label,
+.stToggle label,
+.stRadio label,
+.stFileUploader label {
     color: var(--text-primary) !important;
     font-weight: 600 !important;
-    font-size: 0.92rem !important;
+    font-size: 0.88rem !important;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+    color: var(--text-muted) !important;
 }
 
 div[data-baseweb="base-input"],
 div[data-baseweb="input"],
 .stTextInput > div,
 .stTextInput > div > div {
-    background-color: var(--about-card-bg) !important;
+    background-color: var(--input-bg) !important;
     border: 1px solid var(--card-border) !important;
-    border-radius: 8px !important;
+    border-radius: 10px !important;
 }
 
 div[data-baseweb="base-input"] input,
@@ -310,7 +744,7 @@ div[data-baseweb="input"] input,
 [data-testid="stTextInput"] input {
     background-color: transparent !important;
     color: var(--text-primary) !important;
-    font-size: 0.95rem !important;
+    font-size: 0.93rem !important;
 }
 
 .stTextInput input::placeholder,
@@ -320,47 +754,216 @@ div[data-baseweb="input"] input,
 
 div[data-baseweb="input"]:focus-within,
 div[data-baseweb="base-input"]:focus-within {
-    border-color: #4361ee !important;
-    box-shadow: 0 0 0 1px #4361ee !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.28) !important;
 }
 
-/* Slider values */
-div[data-testid="stThumbValue"],
-div[data-baseweb="slider"] div {
+/* Selectbox & Multiselect */
+div[data-baseweb="select"] > div {
+    background-color: var(--input-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 10px !important;
+    color: var(--text-primary) !important;
+}
+
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] input {
+    color: var(--text-primary) !important;
+}
+
+div[data-baseweb="select"] svg {
+    fill: var(--text-secondary) !important;
+}
+
+span[data-baseweb="tag"] {
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+    border-radius: 7px !important;
+    font-weight: 600 !important;
+}
+
+span[data-baseweb="tag"] span,
+span[data-baseweb="tag"] svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+/* Popover / Dropdown Menus */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-baseweb="menu"],
+ul[role="listbox"] {
+    background-color: var(--popover-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 12px !important;
+    color: var(--text-primary) !important;
+    box-shadow: var(--card-hover-shadow) !important;
+}
+
+li[role="option"] {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    border-radius: 8px !important;
+    margin: 0.1rem 0.25rem !important;
+}
+
+li[role="option"]:hover,
+li[role="option"][aria-selected="true"] {
+    background-color: var(--popover-hover) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Expanders */
+[data-testid="stExpander"] {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary p,
+[data-testid="stExpander"] summary span {
     color: var(--text-primary) !important;
     font-weight: 600 !important;
 }
 
-[data-testid="stTooltipIcon"] svg {
-    fill: var(--text-muted) !important;
+/* File Uploader */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: var(--input-bg) !important;
+    border: 1.5px dashed var(--accent-primary) !important;
+    border-radius: 14px !important;
+    padding: 1.2rem !important;
+    color: var(--text-primary) !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease !important;
 }
 
-/* Submit and Action Buttons */
-div[data-testid="stFormSubmitButton"] button,
-.stButton button {
-    background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%) !important;
+[data-testid="stFileUploaderDropzone"]:hover {
+    background-color: var(--nav-hover-bg) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] span,
+[data-testid="stFileUploaderDropzone"] small,
+[data-testid="stFileUploaderDropzone"] div {
+    color: var(--text-secondary) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%) !important;
     color: #ffffff !important;
     border: none !important;
-    border-radius: 10px !important;
-    padding: 0.65rem 1.8rem !important;
+    border-radius: 9px !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button span {
+    color: #ffffff !important;
+}
+
+[data-testid="stFileUploaderFileName"] {
+    color: var(--text-primary) !important;
+}
+
+/* Radio & Toggle text */
+[data-testid="stRadio"] label p,
+[data-testid="stRadio"] label span,
+[data-testid="stCheckbox"] label p,
+[data-testid="stToggle"] label p {
+    color: var(--text-primary) !important;
+}
+
+/* Code blocks (Decision Tree rules) */
+[data-testid="stCode"],
+pre {
+    font-family: 'JetBrains Mono', monospace !important;
+    background-color: var(--code-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 12px !important;
+    color: var(--text-primary) !important;
+    font-size: 0.84rem !important;
+}
+
+/* Sliders */
+div[data-testid="stThumbValue"],
+div[data-baseweb="slider"] div {
+    color: var(--text-primary) !important;
     font-weight: 600 !important;
-    font-size: 1rem !important;
-    box-shadow: 0 4px 14px rgba(67, 97, 238, 0.4) !important;
-    transition: all 0.2s ease !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+div[data-baseweb="slider"] [role="slider"] {
+    background: #6366f1 !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+}
+
+[data-testid="stTooltipIcon"] svg { fill: var(--text-muted) !important; }
+
+/* Buttons (Submit, Primary, Download) */
+div[data-testid="stFormSubmitButton"] button,
+.stButton button,
+.stDownloadButton button {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 11px !important;
+    padding: 0.58rem 1.35rem !important;
+    font-weight: 600 !important;
+    font-size: 0.91rem !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
 }
 
 div[data-testid="stFormSubmitButton"] button:hover,
-.stButton button:hover {
-    background: linear-gradient(135deg, #4895ef 0%, #4361ee 100%) !important;
-    color: #ffffff !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 6px 18px rgba(67, 97, 238, 0.55) !important;
+.stButton button:hover,
+.stDownloadButton button:hover {
+    transform: translateY(-1.5px) !important;
+    filter: brightness(1.08) !important;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+div[data-testid="stFormSubmitButton"] button:active,
+.stButton button:active,
+.stDownloadButton button:active {
+    transform: translateY(0) !important;
 }
 
 div[data-testid="stFormSubmitButton"] button p,
 div[data-testid="stFormSubmitButton"] button span,
 .stButton button p,
-.stButton button span {
+.stButton button span,
+.stDownloadButton button p,
+.stDownloadButton button span {
     color: #ffffff !important;
     font-weight: 600 !important;
+}
+
+/* Tier Status Pills */
+.tier-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    vertical-align: middle;
+}
+.tier-pill.high   { background: rgba(16, 185, 129, 0.16); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.55); }
+.tier-pill.medium { background: rgba(245, 158, 11, 0.16); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.55); }
+.tier-pill.low    { background: rgba(244, 63, 94, 0.16);  color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.55); }
+
+/* Divider softening */
+hr {
+    border-color: var(--border-color) !important;
+    opacity: 0.85 !important;
+    margin: 0.9rem 0 !important;
+}
+
+/* Responsive polish */
+@media (max-width: 900px) {
+    .hero-banner { padding: 1.2rem 1.25rem; }
+    .hero-title { font-size: 1.55rem; }
+    .result-value { font-size: 2.15rem; }
+    .kpi-card .kpi-value { font-size: 1.48rem; }
+    [data-baseweb="tab-list"] { flex-wrap: wrap !important; }
 }

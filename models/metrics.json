@@ -1,0 +1,808 @@
+{
+  "trained_at": "2026-12-23 07:31 UTC",
+  "dataset_file": "BTech_Student_Performance_Dataset.xlsx",
+  "dataset_fingerprint": "563fe6f5efa92f98232dc444ad0489705788729d3afb89b50fea46b7827d3e1a",
+  "n_samples": 145,
+  "n_train": 116,
+  "n_test": 29,
+  "cv_folds": 5,
+  "random_state": 42,
+  "features": [
+    "attendance",
+    "internal_marks",
+    "assignment_marks",
+    "previous_marks",
+    "study_hours"
+  ],
+  "excluded_columns": [
+    "student_id",
+    "student_name",
+    "performance_score"
+  ],
+  "class_labels": [
+    "High",
+    "Medium",
+    "Low"
+  ],
+  "class_distribution": {
+    "High": 29,
+    "Medium": 87,
+    "Low": 29
+  },
+  "tier_margins": {
+    "low_max": 45.3,
+    "medium_min": 51.7,
+    "gap_low_medium": 6.4,
+    "medium_max": 73.7,
+    "high_min": 77.5,
+    "gap_medium_high": 3.8
+  },
+  "best_classifier": "Logistic Regression",
+  "best_regressor": "Ridge Regression",
+  "classifiers": {
+    "Logistic Regression": {
+      "test_accuracy": 1.0,
+      "test_precision_weighted": 1.0,
+      "test_recall_weighted": 1.0,
+      "test_f1_weighted": 1.0,
+      "test_precision_macro": 1.0,
+      "test_recall_macro": 1.0,
+      "test_f1_macro": 1.0,
+      "test_roc_auc_macro": 1.0,
+      "cv_accuracy_mean": 1.0,
+      "cv_accuracy_std": 0.0,
+      "cv_precision_mean": 1.0,
+      "cv_recall_mean": 1.0,
+      "cv_f1_mean": 1.0,
+      "cv_f1_std": 0.0,
+      "cv_accuracy_folds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cv_f1_folds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "per_class_report": {
+        "High": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 17
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6
+        }
+      },
+      "misclassified_test": []
+    },
+    "Decision Tree": {
+      "test_accuracy": 0.9655,
+      "test_precision_weighted": 0.9674,
+      "test_recall_weighted": 0.9655,
+      "test_f1_weighted": 0.9644,
+      "test_precision_macro": 0.9815,
+      "test_recall_macro": 0.9444,
+      "test_f1_macro": 0.9602,
+      "test_roc_auc_macro": 0.9583,
+      "cv_accuracy_mean": 0.9517,
+      "cv_accuracy_std": 0.0468,
+      "cv_precision_mean": 0.9588,
+      "cv_recall_mean": 0.9517,
+      "cv_f1_mean": 0.9498,
+      "cv_f1_std": 0.0493,
+      "cv_accuracy_folds": [
+        1.0,
+        0.8966,
+        1.0,
+        0.9655,
+        0.8966
+      ],
+      "cv_f1_folds": [
+        1.0,
+        0.8903,
+        1.0,
+        0.9663,
+        0.8923
+      ],
+      "confusion_matrix": [
+        [
+          5,
+          1,
+          0
+        ],
+        [
+          0,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "per_class_report": {
+        "High": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1-score": 0.9091,
+          "support": 6
+        },
+        "Medium": {
+          "precision": 0.9444,
+          "recall": 1.0,
+          "f1-score": 0.9714,
+          "support": 17
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6
+        }
+      },
+      "misclassified_test": [
+        {
+          "student_id": "STU094",
+          "performance_score": 77.5,
+          "actual": "High",
+          "predicted": "Medium"
+        }
+      ]
+    },
+    "Random Forest": {
+      "test_accuracy": 1.0,
+      "test_precision_weighted": 1.0,
+      "test_recall_weighted": 1.0,
+      "test_f1_weighted": 1.0,
+      "test_precision_macro": 1.0,
+      "test_recall_macro": 1.0,
+      "test_f1_macro": 1.0,
+      "test_roc_auc_macro": 1.0,
+      "cv_accuracy_mean": 0.9931,
+      "cv_accuracy_std": 0.0138,
+      "cv_precision_mean": 0.9935,
+      "cv_recall_mean": 0.9931,
+      "cv_f1_mean": 0.9929,
+      "cv_f1_std": 0.0142,
+      "cv_accuracy_folds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9655
+      ],
+      "cv_f1_folds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9644
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "per_class_report": {
+        "High": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 17
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6
+        }
+      },
+      "misclassified_test": []
+    },
+    "SVM (RBF)": {
+      "test_accuracy": 1.0,
+      "test_precision_weighted": 1.0,
+      "test_recall_weighted": 1.0,
+      "test_f1_weighted": 1.0,
+      "test_precision_macro": 1.0,
+      "test_recall_macro": 1.0,
+      "test_f1_macro": 1.0,
+      "test_roc_auc_macro": 1.0,
+      "cv_accuracy_mean": 1.0,
+      "cv_accuracy_std": 0.0,
+      "cv_precision_mean": 1.0,
+      "cv_recall_mean": 1.0,
+      "cv_f1_mean": 1.0,
+      "cv_f1_std": 0.0,
+      "cv_accuracy_folds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cv_f1_folds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "per_class_report": {
+        "High": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 17
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6
+        }
+      },
+      "misclassified_test": []
+    }
+  },
+  "feature_importances": {
+    "Logistic Regression": {
+      "method": "Normalized |Std. Coefficient|",
+      "scores": {
+        "attendance": 0.1859,
+        "internal_marks": 0.2247,
+        "assignment_marks": 0.1903,
+        "previous_marks": 0.201,
+        "study_hours": 0.1981
+      },
+      "class_coefficients": {
+        "High": {
+          "attendance": 1.0585,
+          "internal_marks": 1.4046,
+          "assignment_marks": 1.1899,
+          "previous_marks": 1.2461,
+          "study_hours": 1.1166
+        },
+        "Low": {
+          "attendance": -1.1625,
+          "internal_marks": -1.3421,
+          "assignment_marks": -1.132,
+          "previous_marks": -1.2568,
+          "study_hours": -1.2382
+        },
+        "Medium": {
+          "attendance": 0.104,
+          "internal_marks": -0.0625,
+          "assignment_marks": -0.0579,
+          "previous_marks": 0.0107,
+          "study_hours": 0.1216
+        }
+      }
+    },
+    "Decision Tree": {
+      "method": "Gini Importance",
+      "scores": {
+        "attendance": 0.0305,
+        "internal_marks": 0.3875,
+        "assignment_marks": 0.0295,
+        "previous_marks": 0.4416,
+        "study_hours": 0.1109
+      },
+      "class_coefficients": null
+    },
+    "Random Forest": {
+      "method": "Gini Importance",
+      "scores": {
+        "attendance": 0.146,
+        "internal_marks": 0.2184,
+        "assignment_marks": 0.1154,
+        "previous_marks": 0.316,
+        "study_hours": 0.2041
+      },
+      "class_coefficients": null
+    },
+    "SVM (RBF)": {
+      "method": "Permutation Importance (Test)",
+      "scores": {
+        "attendance": 0.1946,
+        "internal_marks": 0.277,
+        "assignment_marks": 0.2368,
+        "previous_marks": 0.1804,
+        "study_hours": 0.1112
+      },
+      "class_coefficients": null
+    }
+  },
+  "decision_tree_rules": "|--- Internal Marks <= 74.9\n|   |--- Previous Marks <= 44.0\n|   |   |--- weights: [0.0, 24.0, 0.0] class: Low\n|   |--- Previous Marks >  44.0\n|   |   |--- Study Hours (hrs/day) <= 3.3\n|   |   |   |--- weights: [0.0, 4.0, 0.0] class: Low\n|   |   |--- Study Hours (hrs/day) >  3.3\n|   |   |   |--- Previous Marks <= 75.5\n|   |   |   |   |--- Attendance (%) <= 50.6\n|   |   |   |   |   |--- weights: [0.0, 1.0, 0.0] class: Low\n|   |   |   |   |--- Attendance (%) >  50.6\n|   |   |   |   |   |--- weights: [0.0, 0.0, 86.0] class: Medium\n|   |   |   |--- Previous Marks >  75.5\n|   |   |   |   |--- weights: [3.0, 0.0, 0.0] class: High\n|--- Internal Marks >  74.9\n|   |--- Assignment Marks <= 65.4\n|   |   |--- weights: [0.0, 0.0, 1.0] class: Medium\n|   |--- Assignment Marks >  65.4\n|   |   |--- weights: [26.0, 0.0, 0.0] class: High\n",
+  "decision_tree_depth": 5,
+  "decision_tree_leaves": 7,
+  "noise_stress_test": {
+    "sigmas": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "models": {
+      "Logistic Regression": [
+        {
+          "sigma": 0,
+          "cv_f1_mean": 1.0,
+          "cv_f1_std": 0.0,
+          "cv_acc_mean": 1.0
+        },
+        {
+          "sigma": 2,
+          "cv_f1_mean": 0.9929,
+          "cv_f1_std": 0.0142,
+          "cv_acc_mean": 0.9931
+        },
+        {
+          "sigma": 4,
+          "cv_f1_mean": 0.9795,
+          "cv_f1_std": 0.0168,
+          "cv_acc_mean": 0.9793
+        },
+        {
+          "sigma": 6,
+          "cv_f1_mean": 0.8674,
+          "cv_f1_std": 0.0687,
+          "cv_acc_mean": 0.869
+        },
+        {
+          "sigma": 8,
+          "cv_f1_mean": 0.9082,
+          "cv_f1_std": 0.0486,
+          "cv_acc_mean": 0.9103
+        },
+        {
+          "sigma": 10,
+          "cv_f1_mean": 0.6951,
+          "cv_f1_std": 0.0513,
+          "cv_acc_mean": 0.7034
+        }
+      ],
+      "Decision Tree": [
+        {
+          "sigma": 0,
+          "cv_f1_mean": 0.9498,
+          "cv_f1_std": 0.0493,
+          "cv_acc_mean": 0.9517
+        },
+        {
+          "sigma": 2,
+          "cv_f1_mean": 0.9296,
+          "cv_f1_std": 0.0499,
+          "cv_acc_mean": 0.931
+        },
+        {
+          "sigma": 4,
+          "cv_f1_mean": 0.971,
+          "cv_f1_std": 0.0275,
+          "cv_acc_mean": 0.9724
+        },
+        {
+          "sigma": 6,
+          "cv_f1_mean": 0.8029,
+          "cv_f1_std": 0.0316,
+          "cv_acc_mean": 0.8069
+        },
+        {
+          "sigma": 8,
+          "cv_f1_mean": 0.7885,
+          "cv_f1_std": 0.0298,
+          "cv_acc_mean": 0.7931
+        },
+        {
+          "sigma": 10,
+          "cv_f1_mean": 0.5832,
+          "cv_f1_std": 0.0879,
+          "cv_acc_mean": 0.6069
+        }
+      ],
+      "Random Forest": [
+        {
+          "sigma": 0,
+          "cv_f1_mean": 0.9929,
+          "cv_f1_std": 0.0142,
+          "cv_acc_mean": 0.9931
+        },
+        {
+          "sigma": 2,
+          "cv_f1_mean": 0.9858,
+          "cv_f1_std": 0.0174,
+          "cv_acc_mean": 0.9862
+        },
+        {
+          "sigma": 4,
+          "cv_f1_mean": 0.9791,
+          "cv_f1_std": 0.0171,
+          "cv_acc_mean": 0.9793
+        },
+        {
+          "sigma": 6,
+          "cv_f1_mean": 0.8528,
+          "cv_f1_std": 0.0565,
+          "cv_acc_mean": 0.8552
+        },
+        {
+          "sigma": 8,
+          "cv_f1_mean": 0.8654,
+          "cv_f1_std": 0.0412,
+          "cv_acc_mean": 0.869
+        },
+        {
+          "sigma": 10,
+          "cv_f1_mean": 0.6862,
+          "cv_f1_std": 0.0402,
+          "cv_acc_mean": 0.6966
+        }
+      ],
+      "SVM (RBF)": [
+        {
+          "sigma": 0,
+          "cv_f1_mean": 1.0,
+          "cv_f1_std": 0.0,
+          "cv_acc_mean": 1.0
+        },
+        {
+          "sigma": 2,
+          "cv_f1_mean": 0.9929,
+          "cv_f1_std": 0.0142,
+          "cv_acc_mean": 0.9931
+        },
+        {
+          "sigma": 4,
+          "cv_f1_mean": 0.9795,
+          "cv_f1_std": 0.0168,
+          "cv_acc_mean": 0.9793
+        },
+        {
+          "sigma": 6,
+          "cv_f1_mean": 0.8701,
+          "cv_f1_std": 0.0655,
+          "cv_acc_mean": 0.869
+        },
+        {
+          "sigma": 8,
+          "cv_f1_mean": 0.8933,
+          "cv_f1_std": 0.0403,
+          "cv_acc_mean": 0.8966
+        },
+        {
+          "sigma": 10,
+          "cv_f1_mean": 0.671,
+          "cv_f1_std": 0.0704,
+          "cv_acc_mean": 0.6828
+        }
+      ]
+    }
+  },
+  "regressors": {
+    "Ridge Regression": {
+      "test_r2": 0.99997,
+      "test_mae": 0.0748,
+      "test_rmse": 0.0862,
+      "cv_r2_mean": 0.99997,
+      "cv_r2_std": 1e-05,
+      "cv_mae_mean": 0.0662,
+      "test_actual": [
+        57.6,
+        62.7,
+        61.7,
+        63.3,
+        81.1,
+        61.4,
+        56.7,
+        57.5,
+        81.3,
+        57.8,
+        78.7,
+        59.1,
+        38.3,
+        81.7,
+        58.6,
+        65.2,
+        53.7,
+        73.7,
+        78.5,
+        42.0,
+        62.0,
+        38.1,
+        56.1,
+        60.9,
+        67.4,
+        32.3,
+        30.8,
+        77.5,
+        33.8
+      ],
+      "test_predicted": [
+        57.6,
+        62.7,
+        61.8,
+        63.4,
+        81.1,
+        61.4,
+        56.8,
+        57.6,
+        81.3,
+        57.9,
+        78.6,
+        59.1,
+        38.3,
+        81.6,
+        58.5,
+        65.0,
+        53.7,
+        73.6,
+        78.5,
+        41.9,
+        62.0,
+        38.0,
+        56.2,
+        60.9,
+        67.3,
+        32.5,
+        30.8,
+        77.4,
+        33.9
+      ],
+      "test_student_ids": [
+        "STU127",
+        "STU054",
+        "STU107",
+        "STU078",
+        "STU027",
+        "STU085",
+        "STU002",
+        "STU120",
+        "STU088",
+        "STU030",
+        "STU041",
+        "STU133",
+        "STU129",
+        "STU068",
+        "STU115",
+        "STU006",
+        "STU134",
+        "STU072",
+        "STU053",
+        "STU077",
+        "STU052",
+        "STU143",
+        "STU067",
+        "STU013",
+        "STU010",
+        "STU123",
+        "STU093",
+        "STU094",
+        "STU096"
+      ],
+      "learned_weights": {
+        "attendance": 0.1036,
+        "internal_marks": 0.2476,
+        "assignment_marks": 0.1998,
+        "previous_marks": 0.249,
+        "study_hours": 1.9918
+      },
+      "learned_intercept": -0.0038
+    },
+    "Random Forest Regressor": {
+      "test_r2": 0.96493,
+      "test_mae": 2.1824,
+      "test_rmse": 2.7662,
+      "cv_r2_mean": 0.9758,
+      "cv_r2_std": 0.00819,
+      "cv_mae_mean": 1.663,
+      "test_actual": [
+        57.6,
+        62.7,
+        61.7,
+        63.3,
+        81.1,
+        61.4,
+        56.7,
+        57.5,
+        81.3,
+        57.8,
+        78.7,
+        59.1,
+        38.3,
+        81.7,
+        58.6,
+        65.2,
+        53.7,
+        73.7,
+        78.5,
+        42.0,
+        62.0,
+        38.1,
+        56.1,
+        60.9,
+        67.4,
+        32.3,
+        30.8,
+        77.5,
+        33.8
+      ],
+      "test_predicted": [
+        59.8,
+        63.0,
+        61.8,
+        62.0,
+        85.0,
+        56.3,
+        59.4,
+        59.3,
+        80.8,
+        58.1,
+        80.1,
+        61.4,
+        39.0,
+        81.4,
+        54.2,
+        63.6,
+        56.5,
+        74.3,
+        75.2,
+        38.3,
+        59.4,
+        37.6,
+        56.2,
+        59.5,
+        64.9,
+        38.7,
+        36.0,
+        76.3,
+        37.6
+      ],
+      "test_student_ids": [
+        "STU127",
+        "STU054",
+        "STU107",
+        "STU078",
+        "STU027",
+        "STU085",
+        "STU002",
+        "STU120",
+        "STU088",
+        "STU030",
+        "STU041",
+        "STU133",
+        "STU129",
+        "STU068",
+        "STU115",
+        "STU006",
+        "STU134",
+        "STU072",
+        "STU053",
+        "STU077",
+        "STU052",
+        "STU143",
+        "STU067",
+        "STU013",
+        "STU010",
+        "STU123",
+        "STU093",
+        "STU094",
+        "STU096"
+      ]
+    }
+  },
+  "cohort_stats": {
+    "attendance": {
+      "mean": 71.75,
+      "std": 14.09,
+      "min": 40.3,
+      "max": 99.3
+    },
+    "internal_marks": {
+      "mean": 60.38,
+      "std": 15.55,
+      "min": 26.4,
+      "max": 94.5
+    },
+    "assignment_marks": {
+      "mean": 60.39,
+      "std": 15.68,
+      "min": 30.0,
+      "max": 97.9
+    },
+    "previous_marks": {
+      "mean": 60.03,
+      "std": 16.63,
+      "min": 25.8,
+      "max": 94.1
+    },
+    "study_hours": {
+      "mean": 5.5,
+      "std": 1.91,
+      "min": 1.5,
+      "max": 9.9
+    },
+    "performance_score": {
+      "mean": 60.35,
+      "std": 14.43,
+      "min": 30.8,
+      "max": 91.6
+    }
+  }
+}
