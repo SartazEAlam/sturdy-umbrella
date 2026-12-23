@@ -107,4 +107,4 @@ Student_Performance_Prediction_System/
 
 ## 📄 License
 
-Developed as an academic capstone project for B.Tech Computer Science & Engineering.
+This project is intended for educational and demonstration purposes.
