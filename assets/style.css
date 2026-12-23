@@ -155,22 +155,6 @@ html, body, [class*="css"] {
     margin-top: 0.1rem;
 }
 
-/* Legacy header fallback (still styled sharply) */
-.main-header {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    margin-bottom: 0.25rem;
-    letter-spacing: -0.03em;
-}
-
-.main-subtitle {
-    font-size: 0.98rem;
-    color: var(--text-secondary);
-    margin-bottom: 1.3rem;
-}
-
 /* ---------- Section Headers ---------- */
 .section-header {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -287,8 +271,7 @@ html, body, [class*="css"] {
 .kpi-green  { --kpi-accent: #10b981; --kpi-tint: rgba(16, 185, 129, 0.16); }
 .kpi-amber,
 .kpi-orange { --kpi-accent: #f59e0b; --kpi-tint: rgba(245, 158, 11, 0.16); }
-.kpi-rose,
-.kpi-purple { --kpi-accent: #f43f5e; --kpi-tint: rgba(244, 63, 94, 0.16); }
+.kpi-rose   { --kpi-accent: #f43f5e; --kpi-tint: rgba(244, 63, 94, 0.16); }
 
 /* ---------- Streamlit Metric Cards ---------- */
 [data-testid="stMetric"] {

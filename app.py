@@ -104,7 +104,7 @@ with st.sidebar:
     st.markdown(
         """
         <div style="text-align: center; padding: 0.2rem 0;">
-            <div class="sidebar-footer-title">B.TECH CSE CAPSTONE</div>
+            <div class="sidebar-footer-title">ML ANALYTICS SUITE</div>
             <div class="sidebar-footer-sub">
                 Powered by Scikit-learn &amp; Plotly
             </div>

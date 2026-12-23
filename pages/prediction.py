@@ -32,8 +32,6 @@ from utils.prediction import (
 from utils.theme import (
     CATEGORY_COLORS,
     CATEGORY_ORDER,
-    FEATURE_COLS,
-    SHORT_LABELS,
     TIER_HIGH_THRESHOLD,
     TIER_LOW_THRESHOLD,
     apply_base_chart_layout,

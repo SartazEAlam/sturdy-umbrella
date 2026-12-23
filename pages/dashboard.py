@@ -21,7 +21,6 @@ from utils.data_processing import (
 from utils.theme import (
     CATEGORY_COLORS,
     CATEGORY_ORDER,
-    FEATURE_COLS,
     SHORT_LABELS,
     TIER_HIGH_THRESHOLD,
     TIER_LOW_THRESHOLD,

@@ -158,10 +158,6 @@ def get_kpi_card_style(category: str) -> tuple:
     return styles.get(category, ("kpi-blue", "🔵"))
 
 
-def get_category_badge_color(category: str) -> str:
-    return CATEGORY_COLORS.get(category, "#6366f1")
-
-
 def hex_to_rgb(hex_color: str) -> str:
     try:
         cleaned = hex_color.lstrip("#")

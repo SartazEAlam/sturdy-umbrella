@@ -11,3 +11,9 @@ ENV/
 
 # Streamlit local config/cache
 .streamlit/secrets.toml
+
+# Excel temporary lock files & OS metadata
+~$*.xlsx
+~$*.xls
+.DS_Store
+Thumbs.db

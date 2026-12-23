@@ -27,7 +27,7 @@ def render():
     render_hero_banner(
         eyebrow="Documentation",
         title="About This Project",
-        subtitle="Complete B.Tech CSE capstone architecture, dataset documentation, ML methodology, and ethical-use guidance.",
+        subtitle="Complete system architecture, dataset documentation, ML methodology, and ethical-use guidance.",
         badges=[
             ("Records", f"{n_students}"),
             ("Models", "4 Clf + 2 Reg"),

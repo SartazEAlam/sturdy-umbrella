@@ -421,20 +421,6 @@ def _load_dataset_notes_uncached(filepath: str) -> List[Tuple[str, str]]:
     return notes
 
 
-def _get_cached_data_loader():
-    if "data" not in _cached_loaders:
-        import streamlit as st
-        _cached_loaders["data"] = st.cache_data(show_spinner=False)(_load_data_uncached)
-    return _cached_loaders["data"]
-
-
-def _get_cached_notes_loader():
-    if "notes" not in _cached_loaders:
-        import streamlit as st
-        _cached_loaders["notes"] = st.cache_data(show_spinner=False)(_load_dataset_notes_uncached)
-    return _cached_loaders["notes"]
-
-
 def load_data(filepath: Optional[str] = None) -> Optional[pd.DataFrame]:
     """Load the BTech student dataset, caching only inside active Streamlit sessions."""
     path = filepath or DEFAULT_DATA_PATH
